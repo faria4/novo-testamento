@@ -62,7 +62,7 @@ const idb = (() => {
   return { get: k => tx("readonly", s => s.get(k)), set: (k, v) => tx("readwrite", s => s.put(v, k)), del: k => tx("readwrite", s => s.delete(k)) };
 })();
 
-const settings = Object.assign({ theme: "claro", fs: 19, nums: true, heads: true, foot: true, trans: "blivre" }, LS.get("settings", {}));
+const settings = Object.assign({ theme: "claro", fs: 19, nums: true, heads: true, foot: true, trans: "nvi" }, LS.get("settings", {}));
 const marks = LS.get("marks", {});            // "MAT.5.39" -> color 1..3
 const saveSettings = () => LS.set("settings", settings);
 
@@ -77,7 +77,8 @@ async function loadBlivre() {
   trans.blivre = await r.json();
 }
 async function loadNvi() {
-  try { const d = await idb.get("nvi"); if (d && d.books && d.books.length === 27) trans.nvi = d; } catch {}
+  const r = await fetch("data/nvi-nt.json");
+  trans.nvi = await r.json();
 }
 function T() { return trans[settings.trans] || trans.blivre; }
 
