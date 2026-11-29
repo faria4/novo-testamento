@@ -1,5 +1,4 @@
 # A NVI tem direitos autorais: nunca envie o texto dela para este repositório público
-nvi*.json
 *.pdf
 __pycache__/
 .DS_Store
