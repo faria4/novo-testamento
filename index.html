@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luz na Palavra — Novo Testamento</title>
+<meta name="description" content="Leitura do Novo Testamento com explicações dos versículos difíceis, das parábolas e dos ensinos de Jesus.">
+<meta name="theme-color" content="#F2F4F1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luz na Palavra">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip" href="#leitura">Pular para o texto</a>
+<header class="bar" id="bar">
+  <button class="bar-ref" id="btnRef" aria-haspopup="dialog" aria-label="Escolher livro e capítulo">
+    <span id="refLabel">Mateus 1</span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="bar-tools">
+    <button class="icon" id="btnSearch" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button class="icon" id="btnGuide" aria-label="Parábolas e ensinos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-2.9 0-5 2.1-5 4.9 0 1.9 1 3 1.9 4 .7.8 1.1 1.4 1.1 2.3V16h4v-1.3c0-.9.4-1.5 1.1-2.3.9-1 1.9-2.1 1.9-4 0-2.8-2.1-4.9-5-4.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 19h4M10.5 21.5h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    <button class="icon" id="btnMarks" aria-label="Meus versículos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8h10a1 1 0 011 1V20.5l-6-3.8-6 3.8V4.8a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+    <button class="icon" id="btnSettings" aria-label="Aparência e tradução"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="3" y="17.5" font-family="Literata, serif" font-size="14" font-weight="600" fill="currentColor">A</text><text x="13" y="17.5" font-family="Literata, serif" font-size="10" fill="currentColor">a</text></svg></button>
+  </div>
+</header>
+
+<main id="leitura" tabindex="-1">
+  <article class="chapter" id="chapter" aria-live="polite"></article>
+  <nav class="pager" aria-label="Capítulos">
+    <button class="pager-btn" id="btnPrev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="prevLabel"></span></button>
+    <button class="pager-btn next" id="btnNext"><span id="nextLabel"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+  <p class="credit" id="credit"></p>
+</main>
+
+<!-- verse action bar -->
+<div class="vbar" id="vbar" hidden>
+  <span class="vbar-ref" id="vbarRef"></span>
+  <div class="vbar-colors" role="group" aria-label="Marcar com cor">
+    <button data-c="1" aria-label="Marcar em verde"></button>
+    <button data-c="2" aria-label="Marcar em azul"></button>
+    <button data-c="3" aria-label="Marcar em rosa"></button>
+    <button data-c="0" aria-label="Remover marcação" class="clear"></button>
+  </div>
+  <button class="vbar-btn" id="vbarCopy">Copiar</button>
+  <button class="vbar-btn" id="vbarLink">Link</button>
+  <button class="vbar-btn icon-only" id="vbarClose" aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+
+<!-- sheets -->
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheetBooks" role="dialog" aria-modal="true" aria-labelledby="booksTitle" hidden>
+  <div class="sheet-head">
+    <h2 id="booksTitle">Livros</h2>
+    <button class="icon close" data-close aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="sheet-body" id="booksBody"></div>
+</section>
+
+<section class="sheet" id="sheetSearch" role="dialog" aria-modal="true" aria-labelledby="searchTitle" hidden>
+  <div class="sheet-head">
+    <h2 id="searchTitle" class="sr">Buscar</h2>
+    <form class="search-form" id="searchForm" role="search">
+      <input id="searchInput" type="search" autocomplete="off" placeholder="Palavra, frase ou referência (ex.: Jo 3.16)" aria-label="Buscar no Novo Testamento">
+    </form>
+    <button class="icon close" data-close aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="search-scope" id="searchScope" role="radiogroup" aria-label="Onde buscar">
+    <button role="radio" aria-checked="true" data-scope="texto">No texto</button>
+    <button role="radio" aria-checked="false" data-scope="notas">Nas explicações</button>
+  </div>
+  <div class="sheet-body" id="searchBody"></div>
+</section>
+
+<section class="sheet" id="sheetGuide" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+  <div class="sheet-head">
+    <h2 id="guideTitle">Parábolas e ensinos</h2>
+    <button class="icon close" data-close aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="sheet-body" id="guideBody"></div>
+</section>
+
+<section class="sheet" id="sheetMarks" role="dialog" aria-modal="true" aria-labelledby="marksTitle" hidden>
+  <div class="sheet-head">
+    <h2 id="marksTitle">Meus versículos</h2>
+    <button class="icon close" data-close aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="sheet-body" id="marksBody"></div>
+</section>
+
+<section class="sheet" id="sheetSettings" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden>
+  <div class="sheet-head">
+    <h2 id="setTitle">Aparência e tradução</h2>
+    <button class="icon close" data-close aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="sheet-body settings">
+    <fieldset>
+      <legend>Tradução</legend>
+      <div class="seg" id="transSeg" role="radiogroup"></div>
+      <p class="hint" id="transHint"></p>
+      <div class="import">
+        <label class="btn-line" for="importFile">Importar minha NVI</label>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <button class="btn-text" id="removeNvi" hidden>Remover NVI deste aparelho</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Tema</legend>
+      <div class="seg" role="radiogroup" id="themeSeg">
+        <button role="radio" data-theme="claro">Claro</button>
+        <button role="radio" data-theme="sepia">Sépia</button>
+        <button role="radio" data-theme="noite">Noite</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Tamanho da letra</legend>
+      <div class="size-row">
+        <button class="icon" id="sizeDown" aria-label="Diminuir letra">A−</button>
+        <input type="range" id="sizeRange" min="15" max="26" step="1" aria-label="Tamanho da letra">
+        <button class="icon" id="sizeUp" aria-label="Aumentar letra">A+</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Leitura</legend>
+      <label class="check"><input type="checkbox" id="optNums" checked> Números dos versículos</label>
+      <label class="check"><input type="checkbox" id="optHeads" checked> Títulos das seções</label>
+      <label class="check"><input type="checkbox" id="optFoot" checked> Notas de rodapé da tradução</label>
+    </fieldset>
+    <p class="about">As explicações seguem a interpretação evangélica de linha batista. Foram escritas com auxílio de IA, a partir de comentaristas reconhecidos. Cada uma traz links para conferir. Para decisões importantes de fé, converse também com o seu pastor.</p>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
