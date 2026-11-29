@@ -174,7 +174,7 @@ async function render(bi, c, focusV, opts = {}) {
   if (prev) $("#prevLabel").textContent = `${BOOKS[prev[0]][2]} ${prev[1]}`;
   if (next) $("#nextLabel").textContent = `${BOOKS[next[0]][2]} ${next[1]}`;
   $("#credit").textContent = t.abbr === "NVI"
-    ? "Texto: Nova Versão Internacional (NVI) © Biblica, Inc. Cópia pessoal importada neste aparelho; não faz parte do site."
+    ? "Texto: Nova Versão Internacional (NVI) © Biblica, Inc."
     : (t.credit || "");
   LS.set("last", [BOOKS[bi][0], c]);
   hideVbar();
@@ -358,11 +358,8 @@ function renderMarks() {
 function renderSettings() {
   const seg = $("#transSeg");
   seg.innerHTML = `<button role="radio" data-trans="blivre" aria-checked="${settings.trans === "blivre"}">Bíblia Livre</button>
-    <button role="radio" data-trans="nvi" aria-checked="${settings.trans === "nvi"}" ${trans.nvi ? "" : "disabled"}>NVI</button>`;
-  $("#transHint").textContent = trans.nvi
-    ? "A NVI está salva só neste aparelho. Ela não é enviada para o site."
-    : "A NVI não vem com o site, por direitos autorais. Se você tem o arquivo nvi-nt.json, importe aqui. Ele fica salvo só neste aparelho.";
-  $("#removeNvi").hidden = !trans.nvi;
+    <button role="radio" data-trans="nvi" aria-checked="${settings.trans === "nvi"}">NVI</button>`;
+  $("#transHint").textContent = "As explicações valem para as duas traduções.";
   $$("#themeSeg button").forEach(b => b.setAttribute("aria-checked", b.dataset.theme === settings.theme));
   $("#sizeRange").value = settings.fs;
   $("#optNums").checked = settings.nums; $("#optHeads").checked = settings.heads; $("#optFoot").checked = settings.foot;
