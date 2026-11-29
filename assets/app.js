@@ -432,19 +432,7 @@ function bind() {
   $("#sizeDown").addEventListener("click", () => setFs(settings.fs - 1));
   $("#sizeUp").addEventListener("click", () => setFs(settings.fs + 1));
   [["optNums", "nums"], ["optHeads", "heads"], ["optFoot", "foot"]].forEach(([id, k]) => $("#" + id).addEventListener("change", e => { settings[k] = e.target.checked; saveSettings(); applySettings(); }));
-  $("#importFile").addEventListener("change", async e => {
-    const f = e.target.files[0]; if (!f) return;
-    try {
-      const d = JSON.parse(await f.text());
-      if (!d.books || d.books.length !== 27 || !d.books[0].chapters) throw new Error("formato");
-      d.abbr = "NVI"; d.name = d.name || "Nova Versão Internacional";
-      await idb.set("nvi", d); trans.nvi = d; settings.trans = "nvi"; saveSettings(); normCache = null;
-      renderSettings(); render(cur.bi, cur.c, null, { keepScroll: true }); toast("NVI importada neste aparelho");
-    } catch { toast("Arquivo inválido. Use o nvi-nt.json gerado a partir do seu PDF."); }
-    e.target.value = "";
-  });
-  $("#removeNvi").addEventListener("click", async () => { await idb.del("nvi"); delete trans.nvi; settings.trans = "blivre"; saveSettings(); normCache = null; renderSettings(); render(cur.bi, cur.c, null, { keepScroll: true }); toast("NVI removida deste aparelho"); });
-
+  
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") { if (openSheet) closeSheet(); else hideVbar(); return; }
     if (openSheet || /input|textarea/i.test(document.activeElement.tagName)) return;
