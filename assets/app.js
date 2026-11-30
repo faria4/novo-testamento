@@ -77,8 +77,7 @@ async function loadBlivre() {
   trans.blivre = await r.json();
 }
 async function loadNvi() {
-  const r = await fetch("data/nvi-nt.json");
-  trans.nvi = await r.json();
+  try { const r = await fetch("data/nvi-nt.json"); if (r.ok) trans.nvi = await r.json(); } catch {}
 }
 function T() { return trans[settings.trans] || trans.blivre; }
 
@@ -355,12 +354,20 @@ function renderMarks() {
     return `<button class="mark-item c${marks[k]}" data-go="${bi},${c},${v}"><div class="res-ref">${BOOKS[bi][1]} ${c}.${v}</div><div class="res-txt">${vv ? esc(stripTags(vv.t).replace(/\n+/g, " ")) : ""}</div></button>`; }).join("");
 }
 
+const TRANS_INFO = [
+  ["nvi", "NVI", "Nova Versão Internacional", "Português atual, com títulos das seções, poesia e notas"],
+  ["blivre", "BL", "Bíblia Livre", "Tradução de uso livre (Creative Commons)"],
+];
+const checkSvg = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function renderSettings() {
-  const seg = $("#transSeg");
-  seg.innerHTML = `<button role="radio" data-trans="blivre" aria-checked="${settings.trans === "blivre"}">Bíblia Livre</button>
-    <button role="radio" data-trans="nvi" aria-checked="${settings.trans === "nvi"}">NVI</button>`;
+  $("#transSeg").innerHTML = TRANS_INFO.filter(([id]) => trans[id]).map(([id, abbr, name, desc]) =>
+    `<button role="radio" class="trans-card" data-trans="${id}" aria-checked="${settings.trans === id}">
+      <span class="tc-badge">${abbr}</span>
+      <span class="tc-body"><span class="tc-name">${name}</span><span class="tc-desc">${desc}</span></span>
+      <span class="tc-check">${checkSvg}</span>
+    </button>`).join("");
   $("#transHint").textContent = "As explicações valem para as duas traduções.";
-  $$("#themeSeg button").forEach(b => b.setAttribute("aria-checked", b.dataset.theme === settings.theme));
+  $$("#themeSeg button").forEach(b => b.setAttribute("aria-checked", b.dataset.set === settings.theme));
   $("#sizeRange").value = settings.fs;
   $("#optNums").checked = settings.nums; $("#optHeads").checked = settings.heads; $("#optFoot").checked = settings.foot;
 }
@@ -425,8 +432,8 @@ function bind() {
   $("#searchForm").addEventListener("submit", e => { e.preventDefault(); const r = parseRef($("#searchInput").value); if (r) { closeSheet(true); go(r.bi, r.c, r.v); } else doSearch($("#searchInput").value); });
   $$("#searchScope button").forEach(b => b.addEventListener("click", () => { searchScope = b.dataset.scope; $$("#searchScope button").forEach(x => x.setAttribute("aria-checked", x === b)); doSearch($("#searchInput").value); }));
 
-  $("#transSeg").addEventListener("click", e => { const b = e.target.closest("[data-trans]"); if (!b || b.disabled) return; settings.trans = b.dataset.trans; saveSettings(); renderSettings(); render(cur.bi, cur.c, null, { keepScroll: true }); });
-  $("#themeSeg").addEventListener("click", e => { const b = e.target.closest("[data-theme]"); if (!b) return; settings.theme = b.dataset.theme; saveSettings(); applySettings(); renderSettings(); });
+  $("#transSeg").addEventListener("click", e => { const b = e.target.closest("[data-trans]"); if (!b || b.disabled) return; if (settings.trans === b.dataset.trans) return; settings.trans = b.dataset.trans; saveSettings(); renderSettings(); render(cur.bi, cur.c, null, { keepScroll: true }); toast("Lendo na " + (T().abbr === "NVI" ? "NVI" : "Bíblia Livre")); });
+  $("#themeSeg").addEventListener("click", e => { const b = e.target.closest("[data-set]"); if (!b) return; settings.theme = b.dataset.set; saveSettings(); applySettings(); renderSettings(); });
   const setFs = v => { settings.fs = Math.max(15, Math.min(26, v)); saveSettings(); applySettings(); $("#sizeRange").value = settings.fs; };
   $("#sizeRange").addEventListener("input", e => setFs(+e.target.value));
   $("#sizeDown").addEventListener("click", () => setFs(settings.fs - 1));

@@ -14,13 +14,18 @@ Plataforma de leitura do Novo Testamento com explicações dos versículos que c
 
 ## Traduções
 
-O site abre com a **Bíblia Livre (BLIVRE)**, de uso livre:
+O site abre com a **NVI** e também traz a **Bíblia Livre (BLIVRE)**. Dá para trocar em *Aparência e tradução* (ícone "Aa").
+
+> Nova Versão Internacional (NVI) © Biblica, Inc. Usada com permissão.
 
 > Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles — Licença Creative Commons Atribuição 4.0 Brasil. Reprodução permitida desde que devidamente mencionados fonte e autores.
 
-O texto foi obtido do projeto [open-bibles](https://github.com/seven1m/open-bibles) (arquivo `por-blivre.usfx.xml`).
+O texto da Bíblia Livre foi obtido do projeto [open-bibles](https://github.com/seven1m/open-bibles) (arquivo `por-blivre.usfx.xml`). O da NVI foi gerado a partir do PDF com `ferramentas/parse_nvi.py` e depois limpo com `ferramentas/limpar_nvi.py`, que corrige o que a extração do PDF estraga (hífen solto em "levantou- se", letras espaçadas nas inscrições, espaço antes de pontuação):
 
-A **NVI** tem direitos autorais da Biblica, Inc. e **não faz parte deste repositório**. Quem tem uma cópia pode gerar o arquivo `nvi-nt.json` a partir do próprio PDF (ver `ferramentas/parse_nvi.py`) e importá-lo em *Aparência e tradução → Importar minha NVI*. O texto fica salvo apenas no navegador daquele aparelho e nunca é enviado ao site. O `.gitignore` impede que o arquivo seja enviado por engano.
+```
+python3 ferramentas/parse_nvi.py NVI.pdf data
+python3 ferramentas/limpar_nvi.py data/nvi-nt.json
+```
 
 ## Sobre as explicações
 

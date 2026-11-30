@@ -101,37 +101,37 @@
     <button class="icon close" data-close aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
   <div class="sheet-body settings">
-    <fieldset>
+    <fieldset class="set-sec">
       <legend>Tradução</legend>
-      <div class="seg" id="transSeg" role="radiogroup"></div>
+      <div class="trans-list" id="transSeg" role="radiogroup" aria-label="Tradução"></div>
       <p class="hint" id="transHint"></p>
-           <fieldset>
-        <legend>Tradução</legend>
-        <div class="seg" id="transSeg" role="radiogroup"></div>
-        <p class="hint" id="transHint"></p>
-      </fieldset>
     </fieldset>
-    <fieldset>
+    <fieldset class="set-sec">
       <legend>Tema</legend>
-      <div class="seg" role="radiogroup" id="themeSeg">
-        <button role="radio" data-theme="claro">Claro</button>
-        <button role="radio" data-theme="sepia">Sépia</button>
-        <button role="radio" data-theme="noite">Noite</button>
+      <div class="theme-list" role="radiogroup" id="themeSeg" aria-label="Tema">
+        <button role="radio" class="theme-card" data-set="claro"><span class="sw" data-theme="claro" aria-hidden="true"><span class="sw-aa">Aa</span><span class="sw-ln"></span><span class="sw-ln short"></span></span><span class="theme-name">Claro</span></button>
+        <button role="radio" class="theme-card" data-set="sepia"><span class="sw" data-theme="sepia" aria-hidden="true"><span class="sw-aa">Aa</span><span class="sw-ln"></span><span class="sw-ln short"></span></span><span class="theme-name">Sépia</span></button>
+        <button role="radio" class="theme-card" data-set="noite"><span class="sw" data-theme="noite" aria-hidden="true"><span class="sw-aa">Aa</span><span class="sw-ln"></span><span class="sw-ln short"></span></span><span class="theme-name">Noite</span></button>
       </div>
     </fieldset>
-    <fieldset>
+    <fieldset class="set-sec">
       <legend>Tamanho da letra</legend>
-      <div class="size-row">
-        <button class="icon" id="sizeDown" aria-label="Diminuir letra">A−</button>
-        <input type="range" id="sizeRange" min="15" max="26" step="1" aria-label="Tamanho da letra">
-        <button class="icon" id="sizeUp" aria-label="Aumentar letra">A+</button>
+      <div class="size-card">
+        <p class="size-preview" aria-hidden="true">Assim fica o texto durante a leitura.</p>
+        <div class="size-row">
+          <button class="size-btn small" id="sizeDown" aria-label="Diminuir letra">A</button>
+          <input type="range" id="sizeRange" min="15" max="26" step="1" aria-label="Tamanho da letra">
+          <button class="size-btn" id="sizeUp" aria-label="Aumentar letra">A</button>
+        </div>
       </div>
     </fieldset>
-    <fieldset>
+    <fieldset class="set-sec">
       <legend>Leitura</legend>
-      <label class="check"><input type="checkbox" id="optNums" checked> Números dos versículos</label>
-      <label class="check"><input type="checkbox" id="optHeads" checked> Títulos das seções</label>
-      <label class="check"><input type="checkbox" id="optFoot" checked> Notas de rodapé da tradução</label>
+      <div class="toggles">
+        <label class="toggle"><span>Números dos versículos</span><input type="checkbox" role="switch" id="optNums" checked></label>
+        <label class="toggle"><span>Títulos das seções</span><input type="checkbox" role="switch" id="optHeads" checked></label>
+        <label class="toggle"><span>Notas de rodapé da tradução</span><input type="checkbox" role="switch" id="optFoot" checked></label>
+      </div>
     </fieldset>
     <p class="about">As explicações seguem a interpretação evangélica de linha batista. Foram escritas com auxílio de IA, a partir de comentaristas reconhecidos. Cada uma traz links para conferir. Para decisões importantes de fé, converse também com o seu pastor.</p>
   </div>
